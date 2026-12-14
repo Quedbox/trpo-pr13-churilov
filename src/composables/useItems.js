@@ -14,9 +14,9 @@ export function useItems() {
     loading.value = true
     error.value = ''
     try {
-      const [itemsResponse, filtersResponse] = await Promise.all([fetch('/data/items.json'), fetch('/data/filters.json')])
+      const [itemsResponse, filtersResponse] = await Promise.all([fetch('/data/items13.json'), fetch('/data/filters.json')])
       if (!itemsResponse.ok || !filtersResponse.ok) throw new Error('Не удалось загрузить данные')
-      items.value = await itemsResponse.json()
+      items.value = (await itemsResponse.json()).map(item => ({ ...item, title: item.title || 'Без названия', status: item.status || (item.active ? 'done' : 'new'), priority: item.priority ?? 1 }))
       filters.value = await filtersResponse.json()
     } catch (e) { error.value = e.message }
     finally { loading.value = false }
